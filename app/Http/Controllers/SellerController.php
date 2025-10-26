@@ -1,8 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\Produk;
-
+use App\Models\Buku;
 use Illuminate\Http\Request;
 
 class SellerController extends Controller
@@ -12,8 +11,8 @@ class SellerController extends Controller
      */
     public function index()
     {
-      $produk = Produk::all(); // ambil semua produk
-        return view('seller.index', compact('produk'));
+      $buku = Buku::all(); // ambil semua produk
+        return view('seller.index', compact('buku'));
 
     }
 

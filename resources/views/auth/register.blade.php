@@ -17,35 +17,35 @@
         </div>
 
         <!-- Role Picker -->
-<div class="mt-4">
-    <x-input-label for="role" :value="__('Register As')" />
+        <div class="mt-4">
+            <x-input-label for="role" :value="__('Register As')" />
 
-    <div class="grid gap-3 mt-2">
-        <!-- Pengguna -->
-        <label class="flex items-start p-4 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:border-indigo-500 transition">
-            <input type="radio" name="role" value="user" 
-                class="mt-1 h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500 rounded-full"
-                {{ old('role') == 'user' ? 'checked' : '' }}>
-            <div class="ml-3">
-                <span class="font-semibold text-gray-900 dark:text-gray-200">Pengguna</span>
-                <p class="text-sm text-gray-600 dark:text-gray-400">Daftar sebagai pengguna biasa untuk membeli atau menggunakan layanan.</p>
+            <div class="grid gap-3 mt-2">
+                <!-- Siswa -->
+                <label class="flex items-start p-4 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                    <input type="radio" name="role" value="user" 
+                        class="mt-1 h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500 rounded-full"
+                        {{ old('role') == 'user' ? 'checked' : '' }}>
+                    <div class="ml-3">
+                        <span class="font-semibold text-gray-900 dark:text-gray-200">Siswa</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Daftar sebagai siswa untuk membeli atau menggunakan layanan.</p>
+                    </div>
+                </label>
+
+                <!-- Admin -->
+                <label class="flex items-start p-4 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:border-indigo-500 transition">
+                    <input type="radio" name="role" value="seller" 
+                        class="mt-1 h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500 rounded-full"
+                        {{ old('role') == 'seller' ? 'checked' : '' }}>
+                    <div class="ml-3">
+                        <span class="font-semibold text-gray-900 dark:text-gray-200">Admin</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Daftar sebagai admin untuk mengelola produk dan transaksi.</p>
+                    </div>
+                </label>
             </div>
-        </label>
 
-        <!-- Penjual -->
-        <label class="flex items-start p-4 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:border-indigo-500 transition">
-            <input type="radio" name="role" value="seller" 
-                class="mt-1 h-5 w-5 text-indigo-600 border-gray-300 focus:ring-indigo-500 rounded-full"
-                {{ old('role') == 'seller' ? 'checked' : '' }}>
-            <div class="ml-3">
-                <span class="font-semibold text-gray-900 dark:text-gray-200">Penjual</span>
-                <p class="text-sm text-gray-600 dark:text-gray-400">Daftar sebagai penjual untuk mengelola produk dan transaksi.</p>
-            </div>
-        </label>
-    </div>
-
-    <x-input-error :messages="$errors->get('role')" class="mt-2" />
-</div>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </div>
 
         <!-- Password -->
         <div class="mt-4">

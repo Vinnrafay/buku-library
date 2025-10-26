@@ -11,6 +11,11 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfQvU8Xt5Zc2D9+S0mF8AjtKq6HgMHtYjgJv1dHUfWcv16O3EOai9kgw=="
+              crossorigin="anonymous" referrerpolicy="no-referrer" />
+
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -32,5 +37,10 @@
                 {{ $slot }}
             </main>
         </div>
+
+        <script src="https://kit.fontawesome.com/89137546b1.js" crossorigin="anonymous"></script>
+
+        <!-- Stack Scripts -->
+        @stack('scripts')  {{-- <- ini penting untuk SweetAlert --}}
     </body>
 </html>

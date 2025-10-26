@@ -1,76 +1,95 @@
 <x-app-layout>
     <div class="p-8 bg-gradient-to-r from-indigo-900 via-blue-900 to-purple-900 min-h-screen">
         
-        <div class="p-6 rounded-xl border-2 border-dashed border-indigo-400 bg-indigo-800 shadow-lg mb-6">
-            <h1 class="text-white text-2xl font-semibold">Halo, {{ Auth::user()->name }}</h1>
+        <!-- Header -->
+        <div class="p-6 rounded-xl border border-indigo-500/40 bg-indigo-800/60 shadow-lg mb-6 backdrop-blur-sm flex items-center gap-3">
+            <i class="fa-solid fa-user-tie text-white text-2xl"></i>
+            <h1 class="text-white text-2xl font-bold tracking-wide">Halo, {{ Auth::user()->name }}</h1>
         </div>
 
-        <div class="p-6 rounded-xl bg-gray-800 shadow-md mb-6">
-            <div class="flex flex-row justify-between items-center">
-                <div>
-                    <h1 class="text-white font-extrabold text-xl mb-1">Kelola Produk</h1>
-                    <p class="text-indigo-300 text-sm">Klik button di samping untuk menambahkan produk</p>
-                </div>
-                <a href="seller/produk/create" 
-                   class="p-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-700 text-white font-semibold shadow-md hover:from-indigo-500 hover:to-purple-600 transition duration-300">
-                    Tambah Produk
+        <!-- Section Kelola Buku & Peminjaman -->
+        <div class="p-6 rounded-xl bg-gray-800/90 shadow-md mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-white font-extrabold text-xl mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-book text-indigo-400"></i> Kelola Buku
+                </h1>
+                <p class="text-indigo-300 text-sm">Tambah, edit, dan hapus buku di sini</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <!-- Tombol Tambah Buku -->
+                <a href="{{ route('seller.buku.create') }}" 
+                   class="flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-700 text-white font-semibold shadow-md hover:from-indigo-500 hover:to-purple-600 transition duration-300">
+                    <i class="fa-solid fa-circle-plus"></i> Tambah Buku
+                </a>
+
+                <!-- Tombol Kelola Peminjaman -->
+                <a href="{{ route('seller.orders.index') }}" 
+                   class="flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-green-600 to-teal-700 text-white font-semibold shadow-md hover:from-green-500 hover:to-teal-600 transition duration-300">
+                    <i class="fa-solid fa-list-check"></i> Kelola Peminjaman
                 </a>
             </div>
         </div>
 
-        <!-- tabel produk -->
-        <div class="overflow-x-auto rounded-lg shadow-lg">
-            <table class="w-full text-sm text-left text-gray-300 bg-gray-900">
+        <!-- Tabel Buku -->
+        <div class="overflow-x-auto rounded-xl shadow-2xl border border-gray-700/40">
+            <table class="w-full text-sm text-left text-gray-300 bg-gray-900/95 rounded-xl overflow-hidden">
                 <thead class="text-xs uppercase bg-gradient-to-r from-indigo-700 to-purple-700 text-white">
                     <tr>
-                        <th class="px-6 py-4">No</th>
-                        <th class="px-6 py-4">Nama</th>
-                        <th class="px-6 py-4">Harga</th>
-                        <th class="px-6 py-4">Stok</th>
-                        <th class="px-6 py-4">Status</th>
-                        <th class="px-6 py-4">Gambar</th>
-                        <th class="px-6 py-4">Aksi</th>
+                        <th class="px-6 py-4"><i class="fa-solid fa-hashtag"></i></th>
+                        <th class="px-6 py-4"><i class="fa-solid fa-book"></i> Nama</th>
+                        <th class="px-6 py-4"><i class="fa-solid fa-box"></i> Stok</th>
+                        <th class="px-6 py-4"><i class="fa-solid fa-toggle-on"></i> Status</th>
+                        <th class="px-6 py-4"><i class="fa-solid fa-image"></i> Gambar</th>
+                        <th class="px-6 py-4 text-center"><i class="fa-solid fa-gears"></i> Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($produk as $item)
-                        <tr class="border-b border-gray-700 hover:bg-gray-800 transition">
-                            <td class="px-6 py-4 font-medium">{{ $loop->iteration }}</td>
+                    @forelse ($buku ?? [] as $item)
+                        <tr class="border-b border-gray-700/50 hover:bg-gray-800/70 transition">
+                            <td class="px-6 py-4 font-medium text-gray-200">{{ $loop->iteration }}</td>
                             <td class="px-6 py-4">{{ $item->nama }}</td>
-                            <td class="px-6 py-4">Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
                             <td class="px-6 py-4">{{ $item->stok }}</td>
                             <td class="px-6 py-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold
-                                    {{ $item->status === 'aktif' ? 'bg-green-600 text-green-100' : 'bg-red-600 text-red-100' }}">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 w-fit
+                                    {{ $item->status === 'tersedia' ? 'bg-green-600/80 text-green-100' : 'bg-red-600/80 text-red-100' }}">
+                                    <i class="fa-solid {{ $item->status === 'tersedia' ? 'fa-circle-check' : 'fa-circle-xmark' }}"></i>
                                     {{ ucfirst($item->status) }}
                                 </span>
                             </td>
                             <td class="px-6 py-4">
                                 @if ($item->gambar)
-                                    <img src="{{ asset('storage/produk-images/'.$item->gambar) }}" 
-                                         alt="{{ $item->nama }}" class="w-20 h-20 object-cover rounded-lg shadow-md">
+                                    <img src="{{ asset('storage/buku-images/'.$item->gambar) }}" 
+                                    alt="{{ $item->nama }}" 
+                                    class="w-16 h-16 object-cover rounded-lg shadow-md border border-gray-700/40">
+
                                 @else
-                                    <span class="text-gray-500 italic">-</span>
+                                    <span class="text-gray-500 italic"><i class="fa-solid fa-ban"></i> Tidak ada</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 space-x-3">
-                                <a href="{{ route('seller.produk.edit', $item->id) }}" 
-                                   class="text-indigo-400 hover:text-indigo-600 font-semibold transition">Edit</a>
-                                <form action="{{ route('seller.produk.destroy', $item->id) }}" method="POST" class="inline">
+                            <td class="px-6 py-4 flex flex-col sm:flex-row justify-center items-center gap-2">
+                                <a href="{{ route('seller.buku.show', $item->id) }}" 
+                                   class="flex items-center gap-1 px-3 py-1 text-xs rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">
+                                    <i class="fa-solid fa-eye"></i> Show
+                                </a>
+                                <a href="{{ route('seller.buku.edit', $item->id) }}" 
+                                   class="flex items-center gap-1 px-3 py-1 text-xs rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+                                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                                </a>
+                                <form action="{{ route('seller.buku.destroy', $item->id) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" 
-                                            onclick="return confirm('Yakin mau hapus produk ini?')" 
-                                            class="text-red-400 hover:text-red-600 font-semibold transition">
-                                        Hapus
+                                            onclick="return confirm('Yakin mau hapus buku ini?')" 
+                                            class="flex items-center gap-1 px-3 py-1 text-xs rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold transition">
+                                        <i class="fa-solid fa-trash"></i> Hapus
                                     </button>
                                 </form>
                             </td>
-                        </tr>
+                        </tr>   
                     @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-6 text-center text-gray-500 italic">
-                                Belum ada produk
+                            <td colspan="6" class="px-6 py-6 text-center text-gray-500 italic">
+                                <i class="fa-solid fa-book-open mr-1"></i> Belum ada buku
                             </td>
                         </tr>
                     @endforelse
