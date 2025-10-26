@@ -11,9 +11,7 @@ use App\Models\Buku;
 Route::get('/', function () {
     return view('welcome');
 });
-// =======================
-// 🔹 DASHBOARD
-// =======================
+
 Route::get('/dashboard', function () {
     if (Auth::user()->role === 'seller') {
         return redirect()->route('seller.index');
@@ -25,18 +23,14 @@ Route::get('/dashboard', function () {
     return view('dashboard', compact('buku'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// =======================
-// 🔹 PROFILE USER
-// =======================
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// =======================
-// 🔹 ADMIN / SELLER
-// =======================
+
 Route::middleware(['auth', 'verified', 'role:seller'])
     ->prefix('seller')
     ->name('seller.')
@@ -53,9 +47,6 @@ Route::middleware(['auth', 'verified', 'role:seller'])
         Route::post('/orders/{id}/decline', [OrderController::class, 'decline'])->name('orders.decline');
     });
 
-// =======================
-// 🔹 SISWA (non-seller)
-// =======================
 Route::middleware(['auth', 'verified'])->group(function () {
     // Detail buku
     Route::get('/buku/{id}', [BukuController::class, 'show'])->name('buku.show');
